@@ -1,0 +1,66 @@
+/* Reset, tipografía y superficies del navegador */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: rgb(var(--navy-rgb) / .35) var(--beige);
+}
+html.theme-dark { scrollbar-color: rgb(var(--beige-rgb) / .35) var(--navy); }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--pink);
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+p, figure, dl, dd { margin: 0; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+
+::selection { background: var(--pink); color: var(--beige); }
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+
+.container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
+.container--narrow { --container: 780px; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.i {
+  width: 1.15em; height: 1.15em; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+[hidden] { display: none !important; }
+
+/* .hl (subrayado rosa) está en animations.css porque se dibuja al aparecer */
+
+.skip-link {
+  position: fixed; left: 1rem; top: -100px; z-index: 1000;
+  padding: .6rem 1rem; border-radius: 8px;
+  background: var(--navy); color: var(--beige); font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+
+.noscript {
+  position: fixed; inset: auto 0 0; z-index: 500;
+  padding: 1rem; text-align: center;
+  background: var(--navy); color: var(--beige);
+}

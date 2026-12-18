@@ -1,0 +1,72 @@
+/* ══════════════════════════════════════════════════════════════
+   Design tokens · IBM Z Student Ambassador Program
+   Paleta oficial (únicos colores permitidos):
+     Pink #e801a0 · Beige #fffff0 · Navy #1d0f33
+     Sky Blue #78a9ff · Turquoise #47dbd9
+   Fuentes: títulos IBM Plex Mono · subtítulos Poppins Medium.
+   Las variantes son los mismos colores con transparencia.
+
+   Contraste (WCAG):
+     navy sobre beige 17:1 · navy sobre turquesa 10.6:1
+     navy sobre sky 7.6:1 · rosa sobre beige 4.2:1 (solo texto grande)
+     Turquesa y sky no se usan como color de texto sobre beige.
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --pink: #e801a0;
+  --beige: #fffff0;
+  --navy: #1d0f33;
+  --sky: #78a9ff;
+  --turquoise: #47dbd9;
+
+  --pink-rgb: 232 1 160;
+  --beige-rgb: 255 255 240;
+  --navy-rgb: 29 15 51;
+  --sky-rgb: 120 169 255;
+  --turquoise-rgb: 71 219 217;
+
+  /* Superficie clara (por defecto) */
+  --bg: var(--beige);
+  --text: var(--navy);
+  --text-muted: rgb(var(--navy-rgb) / .74);
+  --line: rgb(var(--navy-rgb) / .14);
+  --line-strong: rgb(var(--navy-rgb) / .28);
+  --tint: rgb(var(--sky-rgb) / .12);
+
+  /* Superficie oscura (franjas navy) */
+  --dark-text-muted: rgb(var(--beige-rgb) / .76);
+  --dark-line: rgb(var(--beige-rgb) / .16);
+
+  /* Tipografía */
+  --font-heading: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --font-sub: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Escala de espacio */
+  --s-1: .5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4.5rem;
+  --section: clamp(4.5rem, 9vw, 7.5rem);
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --shadow: 0 24px 48px -28px rgb(var(--navy-rgb) / .55);
+
+  --container: 1160px;
+  --nav-h: 68px;
+}
+
+/* Modo oscuro con la misma paleta oficial. */
+html.theme-dark {
+  --bg: var(--navy);
+  --text: var(--beige);
+  --text-muted: rgb(var(--beige-rgb) / .76);
+  --line: rgb(var(--beige-rgb) / .14);
+  --line-strong: rgb(var(--beige-rgb) / .3);
+  --tint: rgb(var(--sky-rgb) / .1);
+  --shadow: 0 24px 48px -28px rgb(0 0 0 / .8);
+}

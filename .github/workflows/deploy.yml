@@ -1,0 +1,34 @@
+# Valida el contenido en cada push y pull request.
+# La publicación la hace Vercel automáticamente al actualizar `main`.
+name: Validar contenido
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Validar data/content.js
+        run: npm run check
+
+      - name: Comprobar que robots.txt y sitemap.xml están al día
+        run: |
+          npm run seo
+          git diff --exit-code -- robots.txt sitemap.xml || {
+            echo "::error::Ejecuta 'npm run seo' y sube robots.txt y sitemap.xml"
+            exit 1
+          }

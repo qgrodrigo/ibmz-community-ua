@@ -1,0 +1,45 @@
+name: Proponer una charla o taller
+description: ¿Quieres compartir algo con la comunidad? Cuéntanos tu idea.
+title: "[Charla] "
+labels: [charla]
+body:
+  - type: input
+    id: nombre
+    attributes:
+      label: Tu nombre
+    validations:
+      required: true
+  - type: input
+    id: contacto
+    attributes:
+      label: Contacto (correo o LinkedIn)
+    validations:
+      required: true
+  - type: input
+    id: titulo
+    attributes:
+      label: Título de la charla o taller
+    validations:
+      required: true
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: ¿De qué trata?
+      description: Temas, nivel (principiante, intermedio, avanzado) y lo que aprenderá el público.
+    validations:
+      required: true
+  - type: dropdown
+    id: formato
+    attributes:
+      label: Formato
+      options:
+        - Charla (30 a 45 min)
+        - Taller práctico (60 a 90 min)
+        - Lightning talk (10 min)
+    validations:
+      required: true
+  - type: input
+    id: fechas
+    attributes:
+      label: Fechas en las que podrías
+      placeholder: "Sábados de enero, después de las 7 p. m."
