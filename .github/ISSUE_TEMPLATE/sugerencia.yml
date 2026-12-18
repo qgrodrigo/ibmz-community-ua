@@ -1,0 +1,22 @@
+name: Sugerencia
+description: Ideas para mejorar la comunidad o la web.
+title: "[Sugerencia] "
+labels: [sugerencia]
+body:
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: ¿Sobre qué es?
+      options:
+        - Actividades y eventos
+        - Contenido de aprendizaje
+        - Página web
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Tu sugerencia
+    validations:
+      required: true

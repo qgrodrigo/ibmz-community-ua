@@ -1,0 +1,10 @@
+node_modules/
+_site/
+lychee/
+
+# Herramientas locales del editor (no forman parte del sitio)
+.kiro/
+.impeccable/
+.DS_Store
+Thumbs.db
+*.log

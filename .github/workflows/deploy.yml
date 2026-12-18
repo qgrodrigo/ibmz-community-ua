@@ -1,0 +1,60 @@
+# Valida el contenido y publica el sitio en GitHub Pages en cada push a main.
+name: Validar y publicar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validar data/content.js
+        run: npm run check
+
+      - name: Generar robots y sitemap
+        run: npm run seo
+
+      - name: Preparar archivos públicos
+        run: |
+          mkdir _site
+          cp -r index.html 404.html robots.txt .nojekyll assets data _site/
+          if [ -f sitemap.xml ]; then cp sitemap.xml _site/; fi
+
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

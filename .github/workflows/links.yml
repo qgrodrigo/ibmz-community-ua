@@ -1,0 +1,41 @@
+# Cada lunes revisa que los enlaces sigan funcionando (las invitaciones
+# de Discord y WhatsApp pueden caducar). Si alguno falla, abre un issue.
+name: Revisar enlaces
+
+on:
+  schedule:
+    - cron: "0 13 * * 1" # lunes 8:00 a. m. hora de Perú
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Comprobar enlaces
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --accept 200..=299,403,429,999
+            --exclude "linkedin\.com"
+            --exclude "calendar\.google\.com"
+            --exclude "api\.qrserver\.com"
+            --exclude "fonts\.(googleapis|gstatic)\.com"
+            --exclude "schema\.org"
+            data/content.js index.html
+          fail: false
+
+      - name: Abrir issue si hay enlaces rotos
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: "Enlaces rotos en la web"
+          content-filepath: ./lychee/out.md
+          labels: mantenimiento

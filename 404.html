@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Página no encontrada · IBM Z Community UA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Poppins:wght@500;600&display=swap" />
+  <!-- Autocontenida: funciona en cualquier ruta, con o sin dominio propio -->
+  <style>
+    body {
+      margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 2rem; text-align: center;
+      background: #1d0f33; color: #fffff0; font-family: Poppins, system-ui, sans-serif;
+    }
+    h1 {
+      margin: 0; font: 700 clamp(4rem, 14vw, 8rem)/1 "IBM Plex Mono", monospace;
+      background: linear-gradient(100deg, #47dbd9, #78a9ff 45%, #e801a0);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    p { margin: 1rem 0 2rem; font-weight: 500; color: rgb(255 255 240 / .74); }
+    a {
+      display: inline-block; padding: .9rem 1.5rem; border-radius: 999px;
+      background: #47dbd9; color: #1d0f33; font-weight: 600; text-decoration: none;
+    }
+    a:hover { background: #fffff0; }
+    a:focus-visible { outline: 2px solid #47dbd9; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>404</h1>
+    <p>ABEND S404: esta página no existe.</p>
+    <a id="home" href="/">Volver al inicio</a>
+  </main>
+  <script>
+    // En usuario.github.io/repo/ el inicio es /repo/, no /
+    if (location.hostname.endsWith('github.io')) {
+      const repo = location.pathname.split('/')[1];
+      if (repo) document.getElementById('home').href = `/${repo}/`;
+    }
+  </script>
+</body>
+</html>

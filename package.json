@@ -1,0 +1,16 @@
+{
+  "name": "ibmz-community-ua",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sitio web de IBM Z Community UA (IBM Z Student Ambassador Program)",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "check": "node scripts/validate.js",
+    "seo": "node scripts/generate-seo.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

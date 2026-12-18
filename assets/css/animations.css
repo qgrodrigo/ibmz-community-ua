@@ -1,0 +1,180 @@
+/* ══════════════════════════════════════════════════════════════
+   Movimiento
+   Momento principal: el hero (título palabra por palabra + terminal).
+   Apoyo: la ruta que avanza con el scroll, subrayados que se dibujan,
+   listas que aparecen en orden y respuesta a cada acción.
+
+   Todas las entradas usan la misma curva suave (--ease) y duran
+   entre .5 y .9 s. Las clases m-* las añade motion.js; sin JS el
+   contenido se ve completo.
+
+   Con "reducir movimiento" no hay desplazamientos: solo fundidos.
+   ══════════════════════════════════════════════════════════════ */
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes word-up { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes tick { from { transform: translateY(-25%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes terminal-in {
+  from { opacity: 0; transform: translateY(24px); clip-path: inset(0 0 100% 0 round 16px); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 16px); }
+}
+@keyframes show { to { visibility: visible; } }
+
+/* ── Hero: título palabra por palabra ────────────────────────── */
+.js .hero__title:not(.is-split) { visibility: hidden; animation: show 0s 1.5s forwards; } /* respaldo si falla el JS */
+.hero__title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.hero__title .w > span { display: inline-block; animation: word-up .85s var(--ease) both; animation-delay: calc(var(--i) * 70ms + 80ms); }
+.hero__title .rotator { animation: fade .6s .75s var(--ease) both; }
+
+.js .hero__copy > :not(.hero__title) { animation: enter .8s var(--ease) both; }
+.js .hero__copy > .hero__lead { animation-delay: .55s; }
+.js .hero__copy > .hero__actions { animation-delay: .68s; }
+.js .hero__copy > .hero__next { animation-delay: .8s; }
+.js .terminal { animation: terminal-in 1s .45s var(--ease) both; }
+
+/* ── Subrayado rosa que se dibuja ────────────────────────────── */
+.hl {
+  background-image: linear-gradient(var(--pink), var(--pink));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% .12em;
+  padding-bottom: .04em;
+}
+.hl.m-pending { background-size: 0% .12em; transition: background-size 1s .15s var(--ease); }
+.hl.m-pending.m-in { background-size: 100% .12em; }
+.hl.m-hero { transition-delay: 0s; transition-duration: .8s; }
+
+/* ── Encabezados de sección: aparecen con suavidad ───────────── */
+.m-pending.section__head { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.m-in.section__head { opacity: 1; transform: none; }
+
+/* ── Listas: aparecen en orden ───────────────────────────────── */
+.m-pending.benefits > li,
+.m-pending.steps > li,
+.m-pending.team > .team__group,
+.m-pending.faq > details {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.m-in.benefits > li,
+.m-in.steps > li,
+.m-in.team > .team__group,
+.m-in.faq > details { opacity: 1; transform: none; }
+
+/* La línea superior de cada paso se traza de izquierda a derecha */
+.step { position: relative; border-top-color: transparent; }
+.step::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1.5px; height: 1.5px;
+  background: var(--navy); transform-origin: left;
+}
+.m-pending.steps .step::before { transform: scaleX(0); transition: transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms + 150ms); }
+.m-in.steps .step::before { transform: scaleX(1); }
+.step__n { display: inline-block; transition: transform .35s var(--ease); }
+.step:hover .step__n { transform: translateX(5px); }
+
+.m-pending.tech .tag { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i, 0) * 45ms); }
+.m-in.tech .tag { opacity: 1; transform: none; }
+
+/* ── Ruta: la línea avanza con el scroll ─────────────────────── */
+.m-timeline::after {
+  content: ""; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 1.5px;
+  background: var(--turquoise);
+  transform-origin: top; transform: scaleY(var(--progress, 0));
+}
+.m-timeline .tl-item__node { transition: background-color .5s var(--ease), border-color .5s var(--ease), color .5s var(--ease), transform .5s var(--ease); }
+.m-timeline .tl-item__node,
+.m-timeline .tl-item:last-child .tl-item__node { background: var(--navy); border-color: rgb(var(--beige-rgb) / .4); color: var(--beige); }
+.m-timeline .tl-item.is-lit .tl-item__node { transform: scale(1.08); color: var(--navy); background: var(--turquoise); border-color: var(--turquoise); }
+.m-timeline .tl-item.is-lit:last-child .tl-item__node { color: var(--beige); background: var(--pink); border-color: var(--pink); }
+.m-timeline .tl-item__body { opacity: .5; transform: translateX(-6px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.m-timeline .tl-item.is-lit .tl-item__body { opacity: 1; transform: none; }
+
+/* ── Agenda: el panel navy se abre al llegar ─────────────────── */
+.m-pending#event-feature .event-feature__side { clip-path: inset(0 0 0 100%); transition: clip-path 1s .15s var(--ease); }
+.m-in#event-feature .event-feature__side { clip-path: inset(0); }
+.m-pending#event-feature .countdown__cell { opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.m-in#event-feature .countdown__cell { opacity: 1; transform: none; }
+.m-in#event-feature .countdown__cell:nth-child(1) { transition-delay: .6s; }
+.m-in#event-feature .countdown__cell:nth-child(2) { transition-delay: .7s; }
+.m-in#event-feature .countdown__cell:nth-child(3) { transition-delay: .8s; }
+.m-in#event-feature .countdown__cell:nth-child(4) { transition-delay: .9s; }
+.countdown__num.tick { animation: tick .4s var(--ease); }
+
+/* ── CTA final ───────────────────────────────────────────────── */
+.m-pending.cta__inner { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.m-in.cta__inner { opacity: 1; transform: none; }
+
+/* ── Respuesta a acciones ────────────────────────────────────── */
+.nav { transition: border-color .25s, transform .4s var(--ease); }
+.nav.is-hidden { transform: translateY(-100%); }
+
+.join-extra a, .member__link, .mini-event a, .footer__bottom a {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 1px;
+  transition: background-size .35s var(--ease), color .25s;
+}
+.join-extra a:hover, .member__link:hover, .mini-event a:hover, .footer__bottom a:hover { color: var(--pink); background-size: 0% 1px; background-position: 100% 100%; }
+
+.member__photo { transition: transform .5s var(--ease), border-color .3s; }
+.member:hover .member__photo { transform: scale(1.05); }
+.member--open:hover .member__photo { border-color: var(--pink); }
+.tag { transition: background-color .25s, border-color .25s; }
+.tech .tag:hover { border-color: var(--pink); }
+
+/* ── Reducir movimiento: sin desplazamientos, solo fundidos ──── */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-full) { scroll-behavior: auto; }
+  html:not(.motion-full) .caret,
+  html:not(.motion-full) .t-cursor { animation: none; }
+  html:not(.motion-full) .hero__title .w > span,
+  html:not(.motion-full) .hero__title .rotator { animation: fade .5s both; }
+  html:not(.motion-full) .js .hero__copy > :not(.hero__title),
+  html:not(.motion-full) .js .terminal { animation: fade .6s both; }
+  html:not(.motion-full) .m-pending.section__head,
+  html:not(.motion-full) .m-pending.cta__inner,
+  html:not(.motion-full) .m-pending.benefits > li,
+  html:not(.motion-full) .m-pending.steps > li,
+  html:not(.motion-full) .m-pending.team > .team__group,
+  html:not(.motion-full) .m-pending.faq > details,
+  html:not(.motion-full) .m-pending.tech .tag,
+  html:not(.motion-full) .m-pending#event-feature .countdown__cell { transform: none; }
+  html:not(.motion-full) .m-pending#event-feature .event-feature__side { clip-path: none; }
+  html:not(.motion-full) .m-pending.steps .step::before { transform: none; }
+  html:not(.motion-full) .m-timeline .tl-item__body,
+  html:not(.motion-full) .m-timeline .tl-item.is-lit .tl-item__node,
+  html:not(.motion-full) .step:hover .step__n,
+  html:not(.motion-full) .member:hover .member__photo { transform: none; }
+  html:not(.motion-full) .countdown__num.tick { animation: none; }
+}
+
+/* Opción manual "reducir" aunque el sistema permita movimiento. */
+html.motion-reduced { scroll-behavior: auto; }
+html.motion-reduced .caret,
+html.motion-reduced .t-cursor,
+html.motion-reduced .countdown__num.tick { animation: none; }
+html.motion-reduced .hero__title .w > span,
+html.motion-reduced .hero__title .rotator,
+html.motion-reduced .js .hero__copy > :not(.hero__title),
+html.motion-reduced .js .terminal { animation-name: fade; transform: none; }
+html.motion-reduced .m-pending.section__head,
+html.motion-reduced .m-pending.cta__inner,
+html.motion-reduced .m-pending.benefits > li,
+html.motion-reduced .m-pending.steps > li,
+html.motion-reduced .m-pending.team > .team__group,
+html.motion-reduced .m-pending.faq > details,
+html.motion-reduced .m-pending.tech .tag,
+html.motion-reduced .m-pending#event-feature .countdown__cell,
+html.motion-reduced .m-timeline .tl-item__body { transform: none; }
+html.motion-reduced .m-pending#event-feature .event-feature__side { clip-path: none; }
+html.motion-reduced .m-pending.steps .step::before { transform: none; }
+
+/* Colores de interacción en modo oscuro (este archivo carga al final). */
+html.theme-dark .step::before { background: var(--beige); }
+html.theme-dark .join-extra a:hover,
+html.theme-dark .member__link:hover,
+html.theme-dark .mini-event a:hover,
+html.theme-dark .footer__bottom a:hover { color: var(--turquoise); }
