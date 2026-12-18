@@ -101,12 +101,15 @@ npm run dev        # abre http://localhost:5173
 
 También sirve la extensión **Live Server** de VS Code.
 
-## Publicar en GitHub Pages (una sola vez)
+## Publicación
 
-1. Sube el proyecto a un repositorio de GitHub en la rama `main`.
-2. En el repositorio entra a **Settings → Pages → Build and deployment → Source** y elige **GitHub Actions**.
-3. Haz push. En la pestaña **Actions** verás el workflow "Validar y publicar". Al terminar, la URL aparece en Settings → Pages (`https://USUARIO.github.io/REPO/`).
-4. Copia la URL del repositorio en `data/content.js` → `enlaces.repo` para activar "Propón una charla" y "Enviar sugerencia".
+El sitio se publica en **Vercel**: https://ibmz-community-ua.vercel.app
+
+- Cada cambio que llega a `main` se publica solo.
+- Cada pull request genera una vista previa en Vercel para revisarla antes de fusionar.
+- GitHub Actions valida `data/content.js` en cada push y pull request. Si cambias `siteUrl`, ejecuta `npm.cmd run seo` y sube `robots.txt` y `sitemap.xml`.
+
+Flujo recomendado para colaboradores: crear una rama, abrir un pull request y esperar la aprobación del responsable del repositorio.
 
 ## SEO y aparición en Google
 
@@ -114,9 +117,8 @@ La web incluye metadatos sociales, datos estructurados de organización, eventos
 
 Para activar la indexación:
 
-1. Publica el sitio y copia su URL HTTPS final.
-2. Pega esa URL, sin barra final, en `data/content.js` → `siteUrl`.
-3. Ejecuta `npm.cmd run seo` o haz push; GitHub Actions generará `robots.txt` y `sitemap.xml`.
+1. La URL pública ya está en `data/content.js` → `siteUrl`.
+2. Si la cambias (por ejemplo, a un dominio propio), ejecuta `npm.cmd run seo` y sube `robots.txt` y `sitemap.xml`.
 4. Añade la propiedad en [Google Search Console](https://search.google.com/search-console/).
 5. Envía `https://TU-DOMINIO/sitemap.xml` desde Search Console y solicita la indexación de la página principal.
 6. Comparte la página desde las redes y sitios oficiales de la universidad. Los enlaces reales y el contenido actualizado ayudan más al posicionamiento que repetir palabras clave.

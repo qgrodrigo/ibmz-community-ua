@@ -19,7 +19,7 @@ export default {
 
   /* URL pública final, sin barra al final. Es obligatoria para canonical,
      sitemap, tarjetas sociales y Google Search Console. */
-  siteUrl: "",
+  siteUrl: "https://ibmz-community-ua.vercel.app",
   // Token de Google Search Console. Pega solo el valor, no la etiqueta completa.
   googleSiteVerification: "",
 
