@@ -15,7 +15,7 @@ jobs:
   links:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Comprobar enlaces
         id: lychee
@@ -34,7 +34,7 @@ jobs:
 
       - name: Abrir issue si hay enlaces rotos
         if: steps.lychee.outputs.exit_code != 0
-        uses: peter-evans/create-issue-from-file@v5
+        uses: peter-evans/create-issue-from-file@v6
         with:
           title: "Enlaces rotos en la web"
           content-filepath: ./lychee/out.md
